@@ -1,0 +1,27 @@
+<html>  
+<head>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap-datetimepicker.min.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}" />
+    <script type="text/javascript" src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/bootstrap-datetimepicker.min.js' %}"></script>
+    <title>Home page</title>
+</head>
+<body>
+    {% include 'messages.html' %}
+    <div>
+        <h1 class="text-center">BD Slip Home page.</h1>
+        <div class="container-fluid">
+            <div class="text-center">
+                <a class='text-center' href="{%url 'create_new_bdslip'%}">
+                Create your Breakdown slips here. 
+            </a>
+            <div>
+        <div>
+       
+    </div>
+</body>
+  
+</html>

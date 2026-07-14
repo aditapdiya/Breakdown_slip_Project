@@ -1,0 +1,10 @@
+.DS_Store
+local.cfg
+.vscode/
+
+# Python-related
+*.pyc
+*.egg-info
+/.idea
+_pycache_
+db.sqlite3

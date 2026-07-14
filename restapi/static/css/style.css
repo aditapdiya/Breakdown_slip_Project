@@ -1,0 +1,26 @@
+html, body{
+  position: relative;
+  line-height: 1.75em;
+  color: #313a44;
+  font-family: "proxima-nova", sans-serif;
+  -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #fbfcfc;
+}
+html *, body *{
+  box-sizing: border-box;
+}
+label {
+    font-weight: bold;
+}
+
+div.form-group{
+  padding-top: 10px;
+}
+div.main{
+  width: 100%;
+}
+#id_total_time{
+  width: 80%;
+  display: inline-block;
+}

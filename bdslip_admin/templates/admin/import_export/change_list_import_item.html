@@ -1,0 +1,8 @@
+{% load i18n admin_urls bdslip_admin %}
+{% get_bdslip_admin_ui_tweaks as bdslip_admin_ui %}
+
+{% if has_import_permission %}
+<a href='{% url opts|admin_urlname:"import" %}' class="import_link btn {{ bdslip_admin_ui.button_classes.secondary }}">
+    <i class="fas fa-file-import"></i> {% trans "Import" %}
+</a>
+{% endif %}

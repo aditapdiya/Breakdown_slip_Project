@@ -1,0 +1,136 @@
+<html>
+<head>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap-datetimepicker.min.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}" />
+    <script type="text/javascript" src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/bootstrap-datetimepicker.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/index.js' %}"></script>
+    <title>Create Breakdown slip</title>
+</head>
+  
+<body>
+    <div>
+        <h2 class="text-center">Create Breakdown Slip</h2>
+    </div>
+    <div class='main container'>
+        <form id='bdslipform' method="POST" data-token="ce2c243f118bd78131b2998a0edbd69d6e2b74c9">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-8">
+                        <div class="form-group form-inline">
+                            <label for="{{form.line_name.id_for_label}}">{{form.line_name.label}} </label>
+                            {{ form.line_name }}
+                        </div>
+                        <div class="form-group form-inline">
+                            <label>{{form.machine_name.label}}</label>
+                            {{ form.machine_name }}
+                        </div>
+                        <div class="form-group form-inline">
+                            <label>{{form.shift.label}}</label>
+                            {{ form.shift }}
+                        </div>
+                        <!--<div class="form-group form-inline">
+                                <label>{{form.operator_name.label}}</label>
+                                {{ form.operator_name }}
+                        </div> -->
+                        
+                        <!-- <div class="form-group form-inline">
+                            <label>{{form.maintenance_name.label}}</label>
+                            {{ form.maintenance_name }}
+                        </div> -->
+                </div>
+                <div class='col-4'>
+                    <div class="form-group input-append date form_datetime">
+                        <label for="{{form.start_date.id_for_label}}">{{form.start_date.label}}</label>
+                            {{ form.start_date }}
+                            <span class="add-on"><i class="icon-remove"></i></span>
+                            <span class="add-on"><i class="icon-calendar"></i></span>
+                    </div>
+                    <div class="form-group input-append date form_datetime">
+                        <label for="{{form.end_date.id_for_label}}">{{form.end_date.label}}</label>
+                        {{ form.end_date }}
+                         <span class="add-on"><i class="icon-remove"></i></span>
+                        <span class="add-on"><i class="icon-calendar"></i></span>
+                    </div>
+                    <div class="form-group input-append date form_datetime">
+                        <label for="{{form.received_date.id_for_label}}">{{form.received_date.label}}</label>
+                        {{ form.received_date }}
+                         <span class="add-on"><i class="icon-remove"></i></span>
+                        <span class="add-on"><i class="icon-calendar"></i></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{form.total_time.id_for_label}}" style="display: block !important">{{form.total_time.label}}</label>
+                        {{ form.total_time }}
+                        <label style="display: inline-block !important">Mins</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                {{ form.problem_description }}
+            </div>
+            <div class="form-group">
+                {{ form.notes }}
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label>{{form.micro_categ_level_1.label}}</label>
+                        {{ form.micro_categ_level_1 }}
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label>{{form.micro_categ_level_2.label}}</label>
+                        {{ form.micro_categ_level_2 }}
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                    <label>{{form.used_spare_part.label}}</label>
+                    {{ form.used_spare_part }}
+                </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                    <label>{{form.reqd_spare_part.label}}</label>
+                    {{ form.reqd_spare_part }}
+                </div>
+                </div>
+            </div>
+            <div class="row attendy-section">
+                <div class="col">
+                    <div class="form-group">
+                        {{ form.operator_emp_code }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.operator_name }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.operator_dept }}
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        {{ form.maintenance_emp_code }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.maintenance_name }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.maintenance_dept }}
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group">
+                <button id="submitBtn" type="submit" for="bdslipform" class="btn btn-primary btn-lg btn-block">Save</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
